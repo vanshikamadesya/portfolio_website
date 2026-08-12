@@ -1,69 +1,125 @@
+import Link from "next/link";
+import { client } from "@/sanity/lib/client";
+import { featuredProjectsQuery, profileQuery } from "@/sanity/queries";
 import Image from "next/image";
 
-export default function Home() {
+export const revalidate = 60;
+
+export default async function Home() {
+  const [projects, profile] = await Promise.all([
+    client.fetch(featuredProjectsQuery),
+    client.fetch(profileQuery),
+  ]);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <div className="flex flex-col items-center w-full">
+      {/* Hero Section */}
+      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-20 flex flex-col-reverse lg:flex-row items-center justify-between gap-12 lg:gap-8">
+        
+        {/* Text Content */}
+        <div className="flex-1 flex flex-col items-center lg:items-start text-center lg:text-left">
+          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-4">
+            Hi, I&apos;m{" "}
+            <span className="text-gradient block mt-2">
+              {profile?.name ?? "a Developer"}
+            </span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          {profile?.designation && (
+            <p className="text-2xl md:text-3xl font-medium text-foreground/60 mb-6">
+              {profile.designation}
+            </p>
+          )}
+
+          <p className="text-xl md:text-2xl text-foreground/70 max-w-2xl mb-10">
+            {profile?.bio ?? "I build beautiful, fast, and scalable web applications using modern technologies."}
           </p>
+
+          <div className="flex flex-wrap gap-4 justify-center lg:justify-start">
+            <Link
+              href="/projects"
+              className="px-8 py-3 rounded-full bg-primary text-white font-medium hover:bg-primary/90 transition-colors shadow-lg shadow-primary/25"
+            >
+              View Projects
+            </Link>
+            <Link
+              href="/contact"
+              className="px-8 py-3 rounded-full glass font-medium hover:bg-white/10 transition-colors"
+            >
+              Contact Me
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Profile Image (Right Side) */}
+        <div className="flex-1 flex justify-center lg:justify-end">
+          <div className="w-64 h-64 md:w-80 md:h-80 lg:w-[400px] lg:h-[400px] rounded-full overflow-hidden border-4 border-primary/30 relative shadow-2xl shadow-primary/20 hover:scale-105 transition-transform duration-500">
+            {profile?.profileImageUrl ? (
+              <Image
+                src={profile.profileImageUrl}
+                alt={profile.name ?? "Profile"}
+                fill
+                className="object-cover"
+                priority
+              />
+            ) : (
+              <div className="w-full h-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white text-8xl font-bold">
+                {profile?.name?.[0] ?? "P"}
+              </div>
+            )}
+          </div>
         </div>
-      </main>
+      </section>
+
+      {/* Featured Projects Preview */}
+      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div className="flex justify-between items-end mb-12">
+          <h2 className="text-3xl font-bold">Featured Projects</h2>
+          <Link href="/projects" className="text-primary hover:underline text-sm font-medium">
+            View All &rarr;
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {projects.map((project: any) => (
+            <Link href={`/projects/${project.slug.current}`} key={project._id} className="group">
+              <div className="glass-card overflow-hidden h-full flex flex-col hover:-translate-y-2 transition-transform duration-300">
+                <div className="relative h-48 w-full bg-secondary/50 overflow-hidden">
+                  {project.imageUrl && (
+                    <Image
+                      src={project.imageUrl}
+                      alt={project.title}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  )}
+                </div>
+                <div className="p-6 flex flex-col flex-grow">
+                  <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">{project.title}</h3>
+                  <p className="text-foreground/70 text-sm line-clamp-3 mb-4 flex-grow">{project.description}</p>
+                  <div className="flex flex-wrap gap-2 mt-auto">
+                    {project.technologies?.slice(0, 3).map((tech: string) => (
+                      <span key={tech} className="text-xs px-2 py-1 rounded-md bg-white/5 text-foreground/80">
+                        {tech}
+                      </span>
+                    ))}
+                    {project.technologies?.length > 3 && (
+                      <span className="text-xs px-2 py-1 rounded-md bg-white/5 text-foreground/80">
+                        +{project.technologies.length - 3}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </Link>
+          ))}
+          {projects.length === 0 && (
+            <div className="col-span-full text-center text-foreground/50 py-10 glass-card">
+              No featured projects found. Add some in Sanity!
+            </div>
+          )}
+        </div>
+      </section>
     </div>
   );
 }
