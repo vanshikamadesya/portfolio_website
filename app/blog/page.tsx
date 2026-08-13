@@ -2,6 +2,7 @@ import { client } from "@/sanity/lib/client";
 import { blogsQuery } from "@/sanity/queries";
 import Image from "next/image";
 import Link from "next/link";
+import { TrackedBlogLink } from "@/components/TrackedBlogLink";
 
 export const revalidate = 60;
 export const metadata = {
@@ -21,7 +22,7 @@ export default async function Blog() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {blogs.map((post: any) => (
-          <Link href={`/blog/${post.slug.current}`} key={post._id} className="group">
+          <TrackedBlogLink href={`/blog/${post.slug.current}`} blogTitle={post.title} key={post._id}>
             <div className="glass-card overflow-hidden h-full flex flex-col hover:-translate-y-2 transition-transform duration-300">
               <div className="relative h-60 w-full bg-secondary/50 overflow-hidden">
                 {post.coverImageUrl && (
@@ -40,7 +41,7 @@ export default async function Blog() {
                 </div>
               </div>
             </div>
-          </Link>
+          </TrackedBlogLink>
         ))}
         {blogs.length === 0 && (
           <div className="col-span-full text-center text-foreground/50 py-20 glass-card">

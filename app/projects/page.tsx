@@ -2,6 +2,7 @@ import { client } from "@/sanity/lib/client";
 import { projectsQuery } from "@/sanity/queries";
 import Image from "next/image";
 import Link from "next/link";
+import { TrackedProjectLink } from "@/components/TrackedProjectLink";
 
 export const revalidate = 60;
 export const metadata = {
@@ -21,7 +22,7 @@ export default async function Projects() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {projects.map((project: any) => (
-          <Link href={`/projects/${project.slug.current}`} key={project._id} className="group">
+          <TrackedProjectLink href={`/projects/${project.slug.current}`} projectName={project.title} key={project._id}>
             <div className="glass-card overflow-hidden h-full flex flex-col hover:-translate-y-2 transition-transform duration-300">
               <div className="relative h-56 w-full bg-secondary/50 overflow-hidden">
                 {project.imageUrl && (
@@ -40,7 +41,7 @@ export default async function Projects() {
                 </div>
               </div>
             </div>
-          </Link>
+          </TrackedProjectLink>
         ))}
         {projects.length === 0 && (
           <div className="col-span-full text-center text-foreground/50 py-20 glass-card">
