@@ -2,6 +2,7 @@ import { client } from "@/sanity/lib/client";
 import { projectBySlugQuery } from "@/sanity/queries";
 import Image from "next/image";
 import Link from "next/link";
+import { Carousel } from "@/components/Carousel";
 import { notFound } from "next/navigation";
 
 export const revalidate = 60;
@@ -33,10 +34,8 @@ export default async function ProjectDetails({ params }: { params: { slug: strin
       </Link>
       
       <div className="glass-card overflow-hidden">
-        {project.imageUrl && (
-          <div className="relative h-64 md:h-[400px] w-full bg-secondary/50">
-            <Image src={project.imageUrl} alt={project.title} fill className="object-cover" priority />
-          </div>
+        {project.imageUrls && project.imageUrls.length > 0 && (
+          <Carousel images={project.imageUrls} alt={project.title} />
         )}
         
         <div className="p-8 md:p-12">

@@ -27,12 +27,10 @@ export const projectType = defineType({
       type: 'text',
     }),
     defineField({
-      name: 'image',
-      title: 'Image',
-      type: 'image',
-      options: {
-        hotspot: true,
-      },
+      name: 'images',
+      title: 'Images',
+      type: 'array',
+      of: [{ type: 'image', options: { hotspot: true } }],
     }),
     defineField({
       name: 'technologies',
@@ -66,7 +64,7 @@ export const projectType = defineType({
   preview: {
     select: {
       title: 'title',
-      media: 'image',
+      media: 'images.0',
     },
   },
 })

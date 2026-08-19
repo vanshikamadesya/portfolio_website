@@ -85,9 +85,9 @@ export default async function Home() {
             <Link href={`/projects/${project.slug.current}`} key={project._id} className="group">
               <div className="glass-card overflow-hidden h-full flex flex-col hover:-translate-y-2 transition-transform duration-300">
                 <div className="relative h-48 w-full bg-secondary/50 overflow-hidden">
-                  {project.imageUrl && (
+                  {project.imageUrls?.[0] && (
                     <Image
-                      src={project.imageUrl}
+                      src={project.imageUrls[0]}
                       alt={project.title}
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-500"

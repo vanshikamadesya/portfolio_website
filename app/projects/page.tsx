@@ -25,8 +25,8 @@ export default async function Projects() {
           <TrackedProjectLink href={`/projects/${project.slug.current}`} projectName={project.title} key={project._id}>
             <div className="glass-card overflow-hidden h-full flex flex-col hover:-translate-y-2 transition-transform duration-300">
               <div className="relative h-56 w-full bg-secondary/50 overflow-hidden">
-                {project.imageUrl && (
-                  <Image src={project.imageUrl} alt={project.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                {project.imageUrls?.[0] && (
+                  <Image src={project.imageUrls[0]} alt={project.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
                 )}
               </div>
               <div className="p-6 flex flex-col flex-grow">
