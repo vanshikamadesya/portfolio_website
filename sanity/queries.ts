@@ -7,6 +7,7 @@ export const profileQuery = groq`
     designation,
     bio,
     email,
+    phone,
     location,
     "profileImageUrl": profileImage.asset->url,
     resumeUrl

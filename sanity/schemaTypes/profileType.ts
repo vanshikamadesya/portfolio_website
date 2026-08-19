@@ -31,6 +31,12 @@ export const profileType = defineType({
       validation: (rule) => rule.email(),
     }),
     defineField({
+      name: 'phone',
+      title: 'Phone Number',
+      type: 'string',
+      description: 'e.g. +1 (555) 123-4567',
+    }),
+    defineField({
       name: 'location',
       title: 'Location',
       type: 'string',
